@@ -46,6 +46,7 @@ export default function Footer() {
           }}
         >
           © {new Date().getFullYear()} ЕВГЕНИЙ ЗАЙКО · EVGENY-ZAIKO.BY
+          <span style={{ whiteSpace: "nowrap" }}> · УНП KE7767140</span>
         </div>
         <a
           href="https://t.me/rahunak"
