@@ -40,7 +40,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Разработка сайтов — сайты с заявками | Евгений Зайко",
+    default: "Разработка сайтов — визитка или лендинг с заявками | Евгений Зайко",
     template: "%s | Евгений Зайко",
   },
   description:
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     locale: "ru_BY",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Разработка сайтов — сайты с заявками",
+    title: "Сайт с заявками за 5–7 дней — визитка или лендинг",
     description:
       "Сайты для малого бизнеса с заявками с первого дня: лендинг или визитка от 600 BYN, без абонплаты и менеджеров. 5 живых кейсов с цифрами.",
   },

@@ -86,6 +86,18 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const related = relatedServices(service.slug);
+  // Статьи кластера «переезд» — единственный кластер, где сайт уже держит
+  // позиции 18–24. Обратная ссылка услуга → статья даёт ему внутренний вес.
+  const CLUSTER_ARTICLES: Record<string, { slug: string; title: string }[]> = {
+    "podderzhka-sajta": [
+      { slug: "perenos-sajta-na-drugoj-domen", title: "Как перенести сайт на другой домен без потери позиций" },
+      { slug: "perenos-sajta-na-drugoj-hosting", title: "Как перенести сайт на другой хостинг: чек-лист" },
+    ],
+    "razrabotka-saitov": [
+      { slug: "perenos-sajta-na-drugoj-domen", title: "Переезд на другой домен: чек-лист" },
+    ],
+  };
+  const articles = CLUSTER_ARTICLES[service.slug] ?? [];
   const pageUrl = `${SITE_URL}/uslugi/${service.slug}`;
 
   const jsonLd = [
@@ -725,6 +737,55 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <ContactSection />
         </section>
+
+        {/* Статьи кластера: услуга → блог (двусторонняя перелинковка) */}
+        {articles.length > 0 && (
+          <section style={{ padding: "0 32px 96px" }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+              <div className="section-label" style={{ marginBottom: 24 }}>
+                {"// Полезное по теме"}
+              </div>
+              <div style={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+                {articles.map((a) => (
+                  <Link
+                    key={a.slug}
+                    href={`/blog/${a.slug}`}
+                    style={{
+                      flex: "1 1 320px",
+                      minWidth: "min(280px, 100%)",
+                      border: "1px solid var(--border)",
+                      background: "var(--bg)",
+                      padding: "28px 24px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontWeight: 600,
+                        fontSize: "1.05rem",
+                        color: "var(--text)",
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      {a.title}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "0.7rem",
+                        color: "var(--accent)",
+                        marginTop: 14,
+                      }}
+                    >
+                      Читать →
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Перелинковка «С этим заказывают» */}
         <section style={{ padding: "0 32px 120px" }}>

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { scrollToSection } from "@/lib/useInView";
 import { Counter } from "./ui";
+import EstimateCta from "./EstimateCta";
 import type { PondHandle } from "@/lib/heroPond";
 
 // Реальные цифры из GSC — главный аргумент для клиента
@@ -151,21 +152,19 @@ export default function HeroSection() {
           <h1
             ref={titleRef}
             className="hero__title"
-            aria-label="Разработка сайтов под ключ — сайт с заявками за 5–7 дней"
+            aria-label="Сайт с заявками за 5–7 дней — визитка или лендинг под ключ"
           >
-            <LiquidLine text="РАЗРАБОТКА САЙТОВ" />{" "}
-            <LiquidLine text="ПОД КЛЮЧ" lime />
+            <LiquidLine text="САЙТ С ЗАЯВКАМИ" />{" "}
+            <LiquidLine text="ЗА 5–7 ДНЕЙ" lime />
           </h1>
 
           <div className="hero__meta">
             <p className="hero__lead">
-              За 5–7 дней: дизайн, код, скорость и заявки в Telegram. Один исполнитель отвечает за
-              весь результат — без подписок, менеджеров и посредников.
+              Визитка или лендинг под ключ для малого бизнеса: от 600 BYN, дизайн, код, SEO и
+              заявки в Telegram. Один исполнитель — без подписок, менеджеров и посредников.
             </p>
             <div className="hero__actions">
-              <button className="btn-primary" onClick={() => scrollToSection("contact")}>
-                Обсудить проект →
-              </button>
+              <EstimateCta source="hero" />
               <button className="btn-outline" onClick={() => scrollToSection("cases")}>
                 Кейсы с цифрами
               </button>

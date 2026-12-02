@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { scrollToSection } from "@/lib/useInView";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import EstimateCta from "./EstimateCta";
 
 const navLinks: [string, string, string?][] = [
   // [label, якорь на главной, href если внешняя страница]
@@ -139,9 +140,12 @@ export default function Nav() {
           >
             {PHONE_DISPLAY}
           </a>
-          <Link href="/#contact" className="btn-primary" style={{ padding: "8px 18px" }} onClick={(e) => anchorClick(e, "contact")}>
-            Связаться →
-          </Link>
+          <EstimateCta
+            label="Смета за 24 часа"
+            source="nav"
+            className="btn-primary"
+            style={{ padding: "8px 18px", whiteSpace: "nowrap" }}
+          />
         </div>
 
         <button

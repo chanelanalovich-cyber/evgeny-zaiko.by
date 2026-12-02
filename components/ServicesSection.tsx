@@ -23,10 +23,27 @@ const packages = [
   },
   {
     num: "02",
+    name: "Лендинг под ключ",
+    href: "/uslugi/landing-page",
+    price: "от 600 BYN",
+    promo: null,
+    once: true,
+    desc: "Одна страница под одну задачу: оффер, доказательства, цены, заявка в один клик. Для запуска рекламы и быстрых продаж.",
+    includes: [
+      "Структура и тексты под запросы",
+      "Дизайн без шаблонов + адаптив",
+      "Домен, хостинг, SSL — настраиваю сам",
+      "SEO, скорость 90+ и заявки в Telegram",
+    ],
+    best: "Когда нужен поток заявок на один продукт",
+    cta: "Заказать лендинг",
+  },
+  {
+    num: "03",
     name: "Разработка сайтов под ключ",
     href: "/uslugi/razrabotka-saitov",
     price: "от 990 BYN",
-    promo: "760 BYN · цена первых 3 клиентов",
+    promo: null,
     once: true,
     desc: "Полный цикл: анализ запросов, контент под клиенты, вывод в топ и поток заявок. Именно так сделаны сайты из кейсов ниже.",
     includes: [
@@ -38,23 +55,6 @@ const packages = [
     best: "Когда сайт должен приносить клиентов, а не просто быть",
     cta: "Заказать разработку сайта",
     featured: true,
-  },
-  {
-    num: "03",
-    name: "Автоматизация заявок",
-    href: "/uslugi/avtomatizaciya-biznesa",
-    price: "от 500 BYN",
-    promo: null,
-    once: true,
-    desc: "Заявки, заказы и клиенты обрабатываются роботами: боты, интеграции, уведомления. Экономит часы каждый день.",
-    includes: [
-      "Telegram-бот приёма заявок/заказов",
-      "Интеграции: CRM, платежи, таблицы, доставка",
-      "Уведомления и автоответы клиентам",
-      "Передача документации и обучение",
-    ],
-    best: "Когда заявки уже есть, но их обработка съедает время",
-    cta: "Описать задачу",
   },
 ];
 
@@ -204,7 +204,7 @@ export default function ServicesSection() {
               margin: 0,
             }}
           >
-            Пакеты <span style={{ color: "var(--accent)" }}>под задачу</span>
+            С чего <span style={{ color: "var(--accent)" }}>начать</span>
           </h2>
         </div>
         <div style={{ display: "flex", gap: 2, flexWrap: "wrap", alignItems: "stretch" }}>
@@ -235,7 +235,7 @@ export default function ServicesSection() {
             {"// Также делаю"}
           </span>
           <Link
-            href="/uslugi/landing-page"
+            href="/uslugi/avtomatizaciya-biznesa"
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: "0.74rem",
@@ -244,7 +244,7 @@ export default function ServicesSection() {
               letterSpacing: "0.08em",
             }}
           >
-            Продающие лендинги →
+            Автоматизация заявок →
           </Link>
           <Link
             href="/uslugi/seo-prodvizhenie"
