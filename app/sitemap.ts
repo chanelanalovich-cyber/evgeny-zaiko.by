@@ -20,8 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   // USCA-кейс: собственная дата последнего изменения
   const uscaLastmod = new Date("2026-10-27");
-  // Блог-хаб обновлён при добавлении статей кластера (Тильда/ИИ-агент)
-  const blogHubLastmod = new Date("2026-11-03");
+  // Блог-хаб обновлён при добавлении статей 2026-12-16 (ремонт сайта, ИИ-агент с записью)
+  const blogHubLastmod = new Date("2026-12-16");
 
   return [
     {
